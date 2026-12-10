@@ -26,7 +26,7 @@ const INITIAL_SERVICES: ServiceItem[] = [
     active: true,
     turnaroundTime: '24h Expedited / 48h Final',
     description: 'Full service entrance replacement, ConEd meter pan coordination, transit box installations and zero-interruption cutovers for pre-war buildings.',
-    image: '/media/service_panel_verification_desktop.webp',
+    image: '/media/optimized/service_panel_wide.webp',
   },
   {
     id: 'srv_2',
@@ -37,7 +37,7 @@ const INITIAL_SERVICES: ServiceItem[] = [
     active: true,
     turnaroundTime: '48h Filing Guarantee',
     description: 'Certified Master Electrician sealing, emergency inspection remedies, ECB hearing dismissals, and Certificate of Electrical Inspection (Letter of Completion).',
-    image: '/media/service_safety_briefing_desktop.webp',
+    image: '/media/optimized/service_safety_wide.webp',
   },
   {
     id: 'srv_3',
@@ -48,7 +48,7 @@ const INITIAL_SERVICES: ServiceItem[] = [
     active: true,
     turnaroundTime: '3 - 5 Business Days',
     description: 'Non-destructive snake conduit routing through plaster moldings, removal of hazardous knob-and-tube, and architectural concealed outlets.',
-    image: '/media/hero_loft_blueprints_desktop.webp',
+    image: '/media/optimized/hero_loft_blueprints.webp',
   },
   {
     id: 'srv_4',
@@ -59,7 +59,7 @@ const INITIAL_SERVICES: ServiceItem[] = [
     active: true,
     turnaroundTime: 'Custom Phased Implementation',
     description: 'Luxury penthouse lighting automation, dynamic color-temperature tunable illumination, and whole-residence scene keypad integration.',
-    image: '/media/service_lighting_penthouse_mobile.webp',
+    image: '/media/optimized/service_lighting_penthouse_wide.webp',
   },
   {
     id: 'srv_5',
@@ -70,7 +70,7 @@ const INITIAL_SERVICES: ServiceItem[] = [
     active: true,
     turnaroundTime: '7 Days DOB/FDNY Clearance',
     description: 'Local Law 92/94 compliance for flat roofs, FDNY setback compliance, battery energy storage systems, and NY-Sun solar tax credit filing.',
-    image: '/media/service_solar_brooklyn_rooftop_mobile.webp',
+    image: '/media/optimized/service_solar_wide.webp',
   },
   {
     id: 'srv_6',
@@ -81,7 +81,7 @@ const INITIAL_SERVICES: ServiceItem[] = [
     active: true,
     turnaroundTime: '24h - 48h Installation',
     description: 'Tesla Wall Connector, ChargePoint, and commercial fleet load management systems for underground condo garages and commercial parking lots.',
-    image: '/media/service_ev_wallbox_detail_mobile.webp',
+    image: '/media/optimized/service_ev_wallbox_portrait.webp',
   }
 ];
 
@@ -137,7 +137,7 @@ export default function ServicesManager() {
               active: true,
               turnaroundTime: '24h - 48h',
               description: '',
-              image: '/media/service_panel_verification_desktop.webp',
+              image: '/media/optimized/service_panel_wide.webp',
             });
             setIsAddModalOpen(true);
           }}

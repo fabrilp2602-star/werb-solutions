@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SizedImage";
 import Link from "next/link";
 import { 
   Sun, 
   Moon, 
-  PhoneCall, 
   Menu, 
   X,
   Sparkles,
@@ -56,6 +55,7 @@ export default function Header() {
               src="/media/legacy_logo_white.webp"
               alt="WERB Solutions"
               fill
+              imageRatio="brand"
               sizes="200px"
               className="object-contain object-left drop-shadow-md"
               priority
@@ -130,15 +130,6 @@ export default function Header() {
           >
             {isDark ? <Sun className="h-4 w-4 text-[#ece8a6]" /> : <Moon className="h-4 w-4 text-white" />}
           </button>
-
-          {/* Phone Dispatch Direct Hotline */}
-          <a
-            href={`tel:${texts.phone.replace(/\D/g, "")}`}
-            className="hidden md:inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/20 hover:border-[#e2c97d]/50 transition-all active:scale-95 shadow-sm backdrop-blur-md"
-          >
-            <PhoneCall className="h-3.5 w-3.5 text-[#ece8a6]" />
-            <span className="font-mono">{texts.phone}</span>
-          </a>
 
           {/* Quote Button (Desktop only with authentic brushed gold gradient) */}
           <Link

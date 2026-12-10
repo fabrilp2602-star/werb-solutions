@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SizedImage";
 import { 
   Gauge, 
   Car, 
@@ -38,7 +38,7 @@ const COMPARATOR_SERVICES: ServiceComparator[] = [
     category: "Heavy-Up Infrastructure",
     badge: "Most Requested in NYC",
     icon: Gauge,
-    image: "/media/service_panel_verification_desktop.webp",
+    image: "/media/optimized/service_panel_portrait.webp",
     overview:
       "Full Con Edison service cutover, hazardous Federal Pacific / Zinsco panel decommissioning, and main disconnect installations with official DOB NOW certification.",
     typicalTimeline: "3 to 5 business days (ConEd coordination)",
@@ -62,7 +62,7 @@ const COMPARATOR_SERVICES: ServiceComparator[] = [
     category: "Clean Transportation",
     badge: "Local Law 97 Aligned",
     icon: Car,
-    image: "/media/service_ev_wallbox_detail_mobile.webp",
+    image: "/media/optimized/service_ev_wallbox_portrait.webp",
     overview:
       "Turnkey installation of Level 2 and Level 3 DC Fast Chargers for co-op garages, townhouse street-adjacent private parking, and commercial commercial fleet depots.",
     typicalTimeline: "1 to 2 days after load calculation",
@@ -86,7 +86,7 @@ const COMPARATOR_SERVICES: ServiceComparator[] = [
     category: "Luxury Living Systems",
     badge: "Penthouse & High-End Specification",
     icon: Sparkles,
-    image: "/media/service_lighting_penthouse_mobile.webp",
+    image: "/media/optimized/service_lighting_penthouse_portrait.webp",
     overview:
       "Lutron HomeWorks QSX and RadioRA 3 centralized low-voltage controls, museum-grade recessed flangeless fixtures, and hidden circadian cove illumination.",
     typicalTimeline: "Phased with interior architectural design",
@@ -110,7 +110,7 @@ const COMPARATOR_SERVICES: ServiceComparator[] = [
     category: "Decarbonization & Resiliency",
     badge: "LL97 Penalty Exemption",
     icon: Sun,
-    image: "/media/service_solar_brooklyn_rooftop_mobile.webp",
+    image: "/media/optimized/service_solar_portrait.webp",
     overview:
       "Flat-roof ballast mounted solar PV arrays engineered for NYC FDNY fire pathway codes, combined with lithium battery storage for peak-shaving and emergency backup.",
     typicalTimeline: "4 to 8 weeks (structural engineering & permits)",

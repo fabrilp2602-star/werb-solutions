@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SizedImage";
 import Link from "next/link";
 import { 
   ShieldCheck, 
@@ -27,6 +27,7 @@ export default function Footer() {
                 src="/media/legacy_logo_white.webp"
                 alt="WERB Solutions"
                 fill
+                imageRatio="brand"
                 sizes="176px"
                 className="object-contain object-left drop-shadow-sm brightness-105"
               />
@@ -128,10 +129,8 @@ export default function Footer() {
 
         {/* Compact Bottom Bar: Links on top on mobile, copyright below, centered and cleared from bottom bar */}
         <div className="border-t border-white/10 pt-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-[11px] sm:text-[10.5px]">
-          <div className="leading-relaxed text-slate-400">
-            <span className="block sm:inline text-[10px] sm:text-[10.5px] text-slate-400">
-              © 2026 WERB SOLUTIONS LLC. {t.footer.copyright}
-            </span>
+          <div className="whitespace-nowrap text-[9px] leading-relaxed text-slate-400 sm:text-[10.5px]">
+            © {new Date().getFullYear()} WERB SOLUTIONS LLC. © {new Date().getFullYear()} <a href="https://sinergia.ing" target="_blank" rel="noopener noreferrer" className="hover:text-white">Sinergia Tech</a>. Todos los derechos reservados.
           </div>
           <div className="flex items-center justify-center gap-3 font-medium">
             <Link href="/privacy" className="hover:text-[#c99818] dark:hover:text-[#e5d15e] transition-colors">{t.footer.privacyLink.split("&")[0].trim()}</Link>

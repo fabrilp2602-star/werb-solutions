@@ -1,24 +1,20 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Layers, Sparkles } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { HERO_SLIDES, HeroSlide } from "./heroData";
 
 interface HeroNarrativeProps {
   active: number;
-  onSelect: (index: number) => void;
   onSelectService?: (serviceName: string) => void;
   isHomePage?: boolean;
-  phone?: string;
 }
 
 export default function HeroNarrative({
   active,
-  onSelect,
   onSelectService,
   isHomePage = false,
-  phone = "+1 (929) 584-7647",
 }: HeroNarrativeProps) {
   const { t, locale } = useSite();
   const isRu = locale === "ru";
@@ -30,7 +26,7 @@ export default function HeroNarrative({
       {/* Dynamic Content Display */}
       <div className="w-full flex flex-col justify-center items-center md:items-start">
         {active === 0 ? (
-          <div key="welcome-slide" className="space-y-3.5 animate-in fade-in duration-300 flex flex-col items-center md:items-start max-w-xl">
+          <div key="welcome-slide" className="space-y-3.5 flex flex-col items-center md:items-start max-w-xl">
             {/* Top Badge */}
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#e2c97d]/40 bg-black/60 px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#ece8a6] backdrop-blur-md shadow-md">
               <Sparkles size={14} className="shrink-0 text-[#e2c97d]" />
@@ -55,15 +51,9 @@ export default function HeroNarrative({
               {t.heroWelcome.description}
             </p>
 
-            {/* Trust Signals Strip (Visible en desktop) */}
-            <div className="hidden sm:flex flex-wrap items-center justify-start gap-2 pt-1 text-xs font-mono text-[#ece8a6] max-w-xl">
-              <span className="rounded-lg bg-black/60 px-3 py-1.5 border border-[#e2c97d]/25 backdrop-blur-md font-semibold">{t.heroWelcome.trustSignals.heavyUp}</span>
-              <span className="rounded-lg bg-black/60 px-3 py-1.5 border border-[#e2c97d]/25 backdrop-blur-md font-semibold">{t.heroWelcome.trustSignals.coi}</span>
-              <span className="rounded-lg bg-black/60 px-3 py-1.5 border border-[#e2c97d]/25 backdrop-blur-md font-semibold">{t.heroWelcome.trustSignals.dob}</span>
-            </div>
           </div>
         ) : (
-          <div key={`slide-${slide.id}`} className="space-y-3.5 animate-in fade-in duration-300 flex flex-col items-center md:items-start max-w-xl">
+          <div key={`slide-${slide.id}`} className="space-y-3.5 flex flex-col items-center md:items-start max-w-xl">
             {/* Discipline Tag */}
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#e2c97d]/40 bg-black/60 px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#ece8a6] backdrop-blur-md shadow-md">
               <Sparkles size={14} className="shrink-0 text-[#e2c97d]" />
@@ -97,21 +87,44 @@ export default function HeroNarrative({
               {activeTranslatedSlide.description}
             </p>
 
-            {/* Feature pills with checkmarks (Visible en desktop) */}
-            <ul className="hidden sm:flex flex-wrap justify-start gap-2 pt-1">
-              {activeTranslatedSlide.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md"
-                >
-                  <CheckCircle2 size={13} className="text-[#e2c97d]" />
-                  <span>{tag}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </div>
+
+      <div className="mt-5 flex w-full flex-wrap items-center justify-center gap-2.5 md:justify-start">
+        <a
+          href={isHomePage ? "#nyc-lead-wizard" : slide.ctaPrimary.href}
+          onClick={() => onSelectService?.(slide.title)}
+          className="gold-gradient-btn inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold uppercase tracking-wider text-[#1a1608] shadow-[0_0_20px_rgba(210,142,27,0.35)] hover:brightness-110"
+        >
+          <span>{t.heroActions?.schedule || "Agendar"}</span>
+          <ArrowRight size={15} className="shrink-0" />
+        </a>
+        <a
+          href={isHomePage ? `/services#${slide.serviceId}` : slide.ctaSecondary.href}
+          className="inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded-xl border border-white/25 bg-black/60 px-4 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-md hover:bg-white/20"
+        >
+          <Layers size={15} className="shrink-0" />
+          <span>{t.heroActions?.catalog || "Catálogo"}</span>
+        </a>
+      </div>
+
+      {active === 0 ? (
+        <div className="mt-3 hidden max-w-xl flex-wrap items-center justify-center gap-2 text-xs font-mono text-[#ece8a6] sm:flex md:justify-start">
+          <span className="rounded-lg border border-[#e2c97d]/25 bg-black/60 px-3 py-1.5 font-semibold backdrop-blur-md">{t.heroWelcome.trustSignals.heavyUp}</span>
+          <span className="rounded-lg border border-[#e2c97d]/25 bg-black/60 px-3 py-1.5 font-semibold backdrop-blur-md">{t.heroWelcome.trustSignals.coi}</span>
+          <span className="rounded-lg border border-[#e2c97d]/25 bg-black/60 px-3 py-1.5 font-semibold backdrop-blur-md">{t.heroWelcome.trustSignals.dob}</span>
+        </div>
+      ) : (
+        <ul className="mt-3 hidden flex-wrap justify-center gap-2 sm:flex md:justify-start">
+          {activeTranslatedSlide.tags.map((tag) => (
+            <li key={tag} className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+              <CheckCircle2 size={13} className="text-[#e2c97d]" />
+              <span>{tag}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

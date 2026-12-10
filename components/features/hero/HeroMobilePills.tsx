@@ -41,7 +41,7 @@ export default function HeroMobilePills({ active, onSelect }: HeroMobilePillsPro
               key={s.id}
               type="button"
               onClick={() => onSelect(idx)}
-              className={`flex-1 py-1 px-1.5 rounded-lg text-[10.5px] font-semibold transition-all cursor-pointer whitespace-nowrap text-center ${
+              className={`flex-1 py-1 px-1.5 rounded-lg text-[10.5px] font-semibold cursor-pointer whitespace-nowrap text-center ${
                 isCurrent
                   ? "bg-[#e2c97d] text-[#1a1608] font-bold shadow-md shadow-[#e2c97d]/20 ring-1 ring-[#e2c97d]"
                   : "bg-white/10 text-slate-300 border border-white/10 hover:bg-white/20 backdrop-blur-sm"
@@ -63,7 +63,7 @@ export default function HeroMobilePills({ active, onSelect }: HeroMobilePillsPro
               key={s.id}
               type="button"
               onClick={() => onSelect(idx)}
-              className={`flex-1 py-1 px-2 rounded-lg text-[10.5px] font-semibold transition-all cursor-pointer whitespace-nowrap text-center ${
+              className={`flex-1 py-1 px-2 rounded-lg text-[10.5px] font-semibold cursor-pointer whitespace-nowrap text-center ${
                 isCurrent
                   ? "bg-[#e2c97d] text-[#1a1608] font-bold shadow-md shadow-[#e2c97d]/20 ring-1 ring-[#e2c97d]"
                   : "bg-white/10 text-slate-300 border border-white/10 hover:bg-white/20 backdrop-blur-sm"

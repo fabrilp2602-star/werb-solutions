@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SizedImage";
 import Link from "next/link";
 import Marquee from "@/components/navigation/Marquee";
 import Header from "@/components/navigation/Header";
@@ -62,7 +62,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
     badge: "NYC DOB Licensed Master Electrician",
     title: "High-Voltage Infrastructure & Smart Distribution",
     desc: "From 200A-800A smart panel replacements to FDNY fire alarm interconnections and structured Cat6A riser cabling across Manhattan and Brooklyn historic buildings.",
-    image: "/media/hero_loft_blueprints_desktop.webp",
+    image: "/media/optimized/hero_loft_blueprints.webp",
     disciplinesCount: "4 Core Technical Disciplines",
     leadTime: "< 45 Mins Emergency / Same-Day DOB Filing",
     complianceTag: "DOB NOW™ Certified • NYC Electrical Code 2026",
@@ -73,7 +73,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Vladimir did a great job fixing my circuit breakers for a reasonable price.",
         desc: "Complete conversion of obsolete Federal Pacific & Zinsco panels to smart Square-D and Eaton breaker enclosures with automated load shedding and DOB inspection certificates.",
         specs: ["Under 8-Hour Seamless Cutover", "DOB Inspection Tag Guaranteed", "Smart Load Shedding & Monitoring"],
-        image: "/media/service_panel_verification_desktop.webp"
+        image: "/media/optimized/service_panel_wide.webp"
       },
       {
         title: "Fire Alarm Systems & Life Safety",
@@ -81,7 +81,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Fire alarm system installation services for residential and commercial properties.",
         desc: "Rigid EMT conduit fire alarm wiring, pull stations, heat and smoke sensor arrays, and central station annunciator interconnections adhering to strict FDNY protocols.",
         specs: ["FDNY Plan Examination Support", "Rigid EMT Conduit Fire Runs", "Annual Central Station Inspection Certificate"],
-        image: "/media/service_safety_briefing_desktop.webp"
+        image: "/media/optimized/service_safety_wide.webp"
       },
       {
         title: "Telecommunications & Structured Cabling",
@@ -89,7 +89,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Stay connected — professional telecommunication services offered here.",
         desc: "Commercial fiber-optic backbones, Cat6A low-voltage riser cabling, server rack patch panels, and enterprise Wi-Fi 7 access point distribution for Midtown lofts.",
         specs: ["Fluke Certified Cable Testing", "Overhead Wire Basket Cable Trays", "MDF/IDF Server Rack Patching & Labeling"],
-        image: "/media/service_lighting_penthouse_mobile.webp"
+        image: "/media/optimized/service_lighting_penthouse_wide.webp"
       },
       {
         title: "Lutron Architectural & Facade Lighting",
@@ -97,7 +97,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Installed 3 ceiling fan last minute call and a hallway light. Impressed with his workmanship.",
         desc: "Precision magnetic track lighting, cove indirect LED illumination, and Lutron HomeWorks automated keypad integration for historic townhouse facades.",
         specs: ["Lutron Caséta & RadioRA 3 Certified", "Magnetic Track Flush Micro-Mounts", "Facade & Landscape Low-Voltage"],
-        image: "/media/service_lighting_exterior_mobile.webp"
+        image: "/media/optimized/service_lighting_exterior_wide.webp"
       }
     ]
   },
@@ -107,7 +107,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
     badge: "NYC Local Law 97 Compliant",
     title: "Rooftop Solar & Universal EV Infrastructure",
     desc: "Turnkey photovoltaic rooftop canopies and high-amperage Level-2 / DC Fast Charging stations with ConEdison load letter interconnection and carbon penalty mitigation.",
-    image: "/media/service_solar_brooklyn_rooftop_mobile.webp",
+    image: "/media/optimized/service_solar_wide.webp",
     disciplinesCount: "2 Clean Energy Solutions",
     leadTime: "ConEd Expedited Filings",
     complianceTag: "NYC Solar Tax Abatement Eligible",
@@ -118,7 +118,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Power your property with clean energy — solar panel installation services available.",
         desc: "Turnkey photovoltaic systems for Brooklyn & Queens flat rooftops. We manage structural PE stamping, DOB filings, ConEd net metering, and NYC property tax abatements.",
         specs: ["ConEd Net Metering Setup", "Enphase Microinverter Tech", "Avoid Local Law 97 Carbon Penalties"],
-        image: "/media/service_solar_brooklyn_rooftop_mobile.webp"
+        image: "/media/optimized/service_solar_wide.webp"
       },
       {
         title: "Tesla & Universal Level-2 EV Charging",
@@ -126,7 +126,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "We help install EV charging stations quickly and efficiently.",
         desc: "Dedicated 240V/480V charging feeds for Tesla Wall Connectors, ChargePoint, and universal J1772 chargers in private residential garages and condo parking decks.",
         specs: ["Load Calculation & Panel Interlock", "Weatherproof NEMA 4X Hardware", "Smart Billing Integration for Condos"],
-        image: "/media/service_ev_charger_install_mobile.webp"
+        image: "/media/optimized/service_ev_charger_wide.webp"
       }
     ]
   },
@@ -136,7 +136,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
     badge: "EPA Lead-Safe Certified Firm",
     title: "Selective Demolition, Level-5 Drywall & Fine Finishes",
     desc: "Controlled non-structural demolition, acoustic steel stud framing, and museum-grade architectural painting tailored to alteration agreements of luxury NYC buildings.",
-    image: "/media/legacy_construction_workers.webp",
+    image: "/media/optimized/legacy_construction_wide.webp",
     disciplinesCount: "3 General Contracting Trades",
     leadTime: "Scheduled Co-op Shift Windows",
     complianceTag: "OSHA & Dust Containment Compliant",
@@ -147,7 +147,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Clearing the way for your next project — professional demolition services offered here.",
         desc: "Safe interior partition gutting, floor removal, and debris bagging with negative air pressure dust containment and compliance with building management alteration guidelines.",
         specs: ["EPA Lead-Safe Certified Crews", "Debris Bagged & Chute Haul-Away", "Pre-Demolition MEP Utility Safe-Off"],
-        image: "/media/legacy_construction_workers.webp"
+        image: "/media/optimized/legacy_construction_wide.webp"
       },
       {
         title: "Drywall & Architectural Steel Framing",
@@ -155,7 +155,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Expert drywall installation services for both residential and commercial spaces.",
         desc: "Light gauge steel stud partitioning, Sound Transmission Class (STC) acoustic insulation, and Level-5 skim-coated drywall ready for luxury lighting reflection.",
         specs: ["Level 5 Skim Coating Standards", "Acoustic QuietRock Partitioning", "Drop-Ceiling & Soffit Concealment"],
-        image: "/media/legacy_construction_workers.webp"
+        image: "/media/optimized/legacy_construction_wide.webp"
       },
       {
         title: "Fine Interior & Exterior Painting",
@@ -163,7 +163,7 @@ const SERVICE_GROUPS: ServiceTypeGroup[] = [
         snippet: "Expert interior and exterior painting services provided on-site.",
         desc: "High-durability Benjamin Moore coatings, Venetian plaster accents, historic trim restoration, and exterior masonry waterproofing for New York brownstones.",
         specs: ["Zero-VOC Eco Premium Paints", "Spray, Roll & Hand-Brushed Trim", "Surface Patching & Primer Base"],
-        image: "/media/hero_penthouse_skyline_desktop.webp"
+        image: "/media/optimized/hero_penthouse_skyline.webp"
       }
     ]
   }
@@ -220,23 +220,23 @@ export default function ServicesPage() {
       <MobileActionBar />
 
       {/* 1. DEDICATED LUXURY SERVICES HEADER (No HeroSlider carousel on Services page) */}
-      <section className="relative isolate overflow-hidden bg-black text-white pt-32 pb-16 sm:pt-36 lg:pt-40 border-b border-white/10">
+      <section data-static-hero className="relative isolate overflow-hidden bg-black text-white pt-32 pb-16 sm:pt-36 lg:pt-40 border-b border-white/10">
         
         {/* Background Image with Cinematic Clear Gradient (clearly visible) */}
-        <div className="absolute inset-0 -z-20">
+        <div className="absolute inset-0 z-0">
           <Image
-            src="/media/service_panel_verification_desktop.webp"
+            src="/media/optimized/service_panel_wide.webp"
             alt="NYC Electrical Engineering"
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-70 scale-105"
+            className="hero-background-image object-cover"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#050810]/85 via-[#050810]/40 to-transparent" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#050810]/80 via-transparent to-[#050810]/40" />
+        <div className="hero-horizontal-veil absolute inset-0 z-10 hidden md:block" />
+        <div className="hero-edge-veil absolute inset-0 z-10" />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center sm:text-left">
           
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-[#e2c97d]/40 bg-black/70 px-4 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ece8a6] backdrop-blur-md shadow-lg mb-4">
@@ -268,6 +268,17 @@ export default function ServicesPage() {
               <Clock className="h-4 w-4 text-[#e2c97d]" />
               <span>&lt;45m Rapid Manhattan Dispatch</span>
             </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+            <a href="#high-voltage-systems" className="gold-gradient-btn inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-xs font-black uppercase tracking-wider text-[#171304] shadow-lg">
+              <span>Explore electrical services</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href="#ai-booking-calendar" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/35 bg-black/35 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md hover:border-[#e2c97d] hover:text-[#f2dc85]">
+              <Calendar className="h-4 w-4 text-[#e2c97d]" aria-hidden="true" />
+              <span>Schedule a site assessment</span>
+            </a>
           </div>
 
         </div>
@@ -331,7 +342,7 @@ export default function ServicesPage() {
       {/* DETAILED SERVICES SECTIONS (Grouped by Category) */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 space-y-24">
         {filteredGroups.map((cat, cIdx) => (
-          <section key={cat.id} id={cat.id} className="scroll-mt-28 relative">
+          <section key={cat.id} id={cat.id} data-industrial-reveal className="scroll-mt-28 relative">
             {/* Alias IDs for backward compatible navigation */}
             {cat.id === "high-voltage-systems" && <div id="electrical" className="absolute -top-28 pointer-events-none" />}
             {cat.id === "clean-energy" && <div id="solar-eco" className="absolute -top-28 pointer-events-none" />}
@@ -359,7 +370,7 @@ export default function ServicesPage() {
               {cat.services.map((item, iIdx) => (
                 <div 
                   key={iIdx}
-                  className="group rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#090e17] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#e2c97d]/50 transition-all duration-300 flex flex-col justify-between"
+                  className="spotlight-surface glass-card-hover group rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#090e17] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#e2c97d]/50 transition-all duration-300 flex flex-col justify-between"
                 >
                   {/* Image with dark film overlay */}
                   <div className="relative aspect-[16/9] w-full overflow-hidden">
@@ -436,7 +447,7 @@ export default function ServicesPage() {
       </div>
 
       {/* AI SCHEDULING CALENDAR & INSPECTION DISPATCH ASSISTANT */}
-      <section id="ai-booking-calendar" className="border-t border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-[#070b12] py-20">
+      <section id="ai-booking-calendar" data-industrial-reveal className="border-t border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-[#070b12] py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-10">

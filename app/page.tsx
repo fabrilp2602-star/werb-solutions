@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SizedImage";
 import Link from "next/link";
 import Marquee from "@/components/navigation/Marquee";
 import Header from "@/components/navigation/Header";
@@ -9,21 +9,16 @@ import Footer from "@/components/Footer";
 import MobileActionBar from "@/components/navigation/MobileActionBar";
 import NycLeadWizard from "@/components/features/NycLeadWizard";
 import HeroSlider from "@/components/features/HeroSlider";
+import NycServicesShowcase from "@/components/features/NycServicesShowcase";
+import NycCoverageNetwork from "@/components/features/NycCoverageNetwork";
+import NycEngineeringProcess from "@/components/features/NycEngineeringProcess";
 import { 
   ShieldCheck, 
   Building, 
   FileCheck2, 
   ArrowRight,
-  Check
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-
-const SERVICE_IMAGES: Record<string, string> = {
-  "panel-upgrade": "/media/service_panel_verification_desktop.webp",
-  "ev-charging": "/media/service_ev_charger_install_mobile.webp",
-  "architectural-lighting": "/media/service_lighting_penthouse_mobile.webp",
-  "solar-battery": "/media/service_solar_brooklyn_rooftop_mobile.webp",
-};
 
 export default function Home() {
   const { texts, t } = useSite();
@@ -54,7 +49,7 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#f8fafc] dark:bg-[#050810] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <main className="industrial-home relative min-h-screen bg-[#f8fafc] dark:bg-[#050810] text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Top Dynamic Marquee */}
       <Marquee />
 
@@ -68,140 +63,14 @@ export default function Home() {
       <HeroSlider
         isHomePage={true}
         onSelectService={handleSelectService}
-        phone={texts.phone}
       />
 
-      {/* SERVICES SECTION */}
-      <section id="services" className="relative z-10 border-t border-slate-200 dark:border-slate-800/80 bg-white/70 dark:bg-[#090e17]/70 py-20 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#b88c22] dark:text-[#e6b93e] mb-2 block">
-              {t.servicesSection.badge}
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold uppercase tracking-tight text-slate-900 dark:text-white break-words [hyphens:auto] [overflow-wrap:anywhere] max-w-2xl mx-auto">
-              {t.servicesSection.title}
-            </h2>
-            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-              {t.servicesSection.subtitle}
-            </p>
-          </div>
+      <NycServicesShowcase onSelectService={handleSelectService} />
 
-          {/* Services Grid */}
-          {(() => {
-            const activeServices =
-              texts.customServices && texts.customServices.length > 0
-                ? texts.customServices
-                : t.servicesSection.items;
-            return (
-              <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {activeServices.map((srv) => (
-                  <div
-                    key={srv.id}
-                    className="apple-glass-card group relative flex flex-col justify-between overflow-hidden rounded-2xl p-4 transition-all duration-300"
-                  >
-                    <div>
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10">
-                        <Image
-                          src={
-                            SERVICE_IMAGES[srv.id] ||
-                            "/media/service_panel_verification_desktop.webp"
-                          }
-                          alt={srv.title}
-                          fill
-                          sizes="300px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <span className="absolute top-2.5 left-2.5 rounded-lg bg-black/80 px-2.5 py-1 text-[10px] font-mono font-bold uppercase text-[#e6b93e] backdrop-blur-md border border-[#e6b93e]/30">
-                          {srv.badge}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
-                        {srv.title}
-                      </h3>
-                      <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        {srv.desc}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 border-t border-slate-100 dark:border-slate-800/80 pt-4">
-                      {srv.features && (
-                        <ul className="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
-                          {srv.features.map((feat, fidx) => (
-                            <li key={fidx} className="flex items-center gap-1.5">
-                              <Check className="h-3 w-3 text-emerald-500" />
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleSelectService(srv.targetService || srv.title)
-                        }
-                        className="mt-4 flex w-full items-center justify-between text-xs font-bold text-[#b79f53] dark:text-[#ece8a6] hover:underline cursor-pointer group-hover:translate-x-0.5 transition-transform"
-                      >
-                        <span>{t.servicesSection.requestSchedule}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            );
-          })()}
-        </div>
-      </section>
-
-      {/* NYC BOROUGHS SECTION */}
-      <section id="boroughs" className="relative z-10 py-20 bg-slate-50/50 dark:bg-black/40 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#b88c22] dark:text-[#e6b93e]">
-              {t.boroughsSection.badge}
-            </span>
-            <h2 className="mt-1 text-3xl sm:text-4xl font-serif font-bold uppercase text-slate-900 dark:text-white">
-              {t.boroughsSection.title}
-            </h2>
-            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-              {t.boroughsSection.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {t.boroughsSection.items.map((b, idx) => (
-              <div 
-                key={idx}
-                className="apple-glass-card rounded-2xl p-6 relative overflow-hidden group"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white uppercase tracking-tight">
-                    {b.name}
-                  </h3>
-                  <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold px-2.5 py-1">
-                    {b.dispatchTime}
-                  </span>
-                </div>
-                <div className="text-xs font-semibold text-[#b88c22] dark:text-[#e6b93e] mt-1">
-                  {b.subtitle}
-                </div>
-                <p className="mt-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {b.neighborhoods}
-                </p>
-                <div className="mt-6 pt-4 border-t border-slate-200/40 dark:border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-slate-500 dark:text-slate-400">{t.boroughsSection.inspectionsLabel}</span>
-                  <span className="font-mono font-bold text-[#b79f53] dark:text-[#ece8a6]">{t.boroughsSection.dobStatus}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <NycCoverageNetwork />
 
       {/* DOB & INSURANCES SECTION */}
-      <section id="compliance" className="relative z-10 border-t border-slate-200 dark:border-white/10 bg-slate-100/60 dark:bg-[#070b14]/80 py-20 backdrop-blur-xl scroll-mt-20">
+      <section id="compliance" data-industrial-reveal className="relative z-10 border-t border-slate-200 dark:border-white/10 bg-slate-100/60 dark:bg-[#070b14]/80 py-20 backdrop-blur-xl scroll-mt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#b88c22] dark:text-[#e6b93e]">
@@ -264,46 +133,69 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT SECTION WITH PENTHOUSE SKYLINE BACKGROUND */}
-      <section id="about" className="relative z-10 border-t border-slate-200 dark:border-slate-800/80 overflow-hidden py-24 sm:py-32 scroll-mt-20">
-        {/* Background Image */}
-        <div className="absolute inset-0 -z-20">
+      <NycEngineeringProcess />
+
+      {/* EDITORIAL COMPANY STORY */}
+      <section id="about" data-industrial-reveal className="relative isolate overflow-hidden border-t border-white/10 py-20 text-white sm:py-28 lg:py-32 scroll-mt-20">
+        <div className="absolute inset-0 z-0">
           <Image
-            src="/media/hero_penthouse_skyline_desktop.webp"
+            src="/media/optimized/hero_penthouse_skyline.webp"
             alt="New York Penthouse Skyline"
             fill
             sizes="100vw"
             className="object-cover object-center"
           />
         </div>
-        {/* Luxury Vignette Overlay for dark/light clarity - subtle and translucent */}
-        <div className="absolute inset-0 -z-10 bg-black/40 dark:bg-black/50" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-transparent to-black/40" />
+        <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(4,8,15,.94)_0%,rgba(4,8,15,.82)_48%,rgba(4,8,15,.3)_100%)]" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#050810]/30 via-transparent to-[#050810]/70" />
 
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center text-white">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#e6b93e]">
-            {t.aboutSection.badge}
-          </span>
-          <h2 className="mt-2 text-3xl sm:text-5xl font-serif font-bold uppercase text-white drop-shadow-md">
-            {t.aboutSection.title || texts.aboutTitle}
-          </h2>
-          <p className="mt-5 text-sm sm:text-base text-slate-200 max-w-3xl mx-auto leading-relaxed font-light">
-            {t.aboutSection.text || texts.aboutText}
-          </p>
-          <div className="mt-8">
+        <div className="relative z-20 mx-auto grid max-w-7xl items-end gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <span className="mb-3 inline-flex items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#f2dc85] sm:text-xs">
+              <span className="h-px w-8 bg-[#e6c75c]" />
+              {t.aboutSection.badge}
+            </span>
+            <h2 className="max-w-3xl text-balance text-3xl font-black uppercase leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">
+              {t.aboutSection.title || texts.aboutTitle}
+            </h2>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+              {t.aboutSection.text || texts.aboutText}
+            </p>
+            <div className="mt-8">
             <Link
               href="/services"
-              className="gold-gradient-btn inline-flex items-center gap-2 rounded-xl px-7 py-3 text-xs font-bold uppercase tracking-wider text-black shadow-xl hover:scale-105 active:scale-95 transition-all"
+              className="gold-gradient-btn inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-xs font-black uppercase tracking-wider text-[#171304] shadow-xl"
             >
               <span>{t.aboutSection.exploreBtn}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 lg:col-span-5" data-industrial-stagger>
+            <div className="spotlight-surface rounded-2xl border border-white/15 bg-black/45 p-4 backdrop-blur-lg sm:p-5">
+              <span className="font-mono text-[9px] uppercase tracking-widest text-slate-400">NYC DOB</span>
+              <span className="mt-2 block text-2xl font-black text-white sm:text-3xl">Class-A</span>
+              <span className="mt-1 block text-[11px] text-slate-300">Master Electrician</span>
+            </div>
+            <div className="spotlight-surface rounded-2xl border border-white/15 bg-black/45 p-4 backdrop-blur-lg sm:p-5">
+              <span className="font-mono text-[9px] uppercase tracking-widest text-slate-400">Commercial COI</span>
+              <span className="mt-2 block text-2xl font-black text-[#f2dc85] sm:text-3xl">$2M</span>
+              <span className="mt-1 block text-[11px] text-slate-300">Active coverage</span>
+            </div>
+            <div className="col-span-2 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-[#080d16]/80 p-4 backdrop-blur-lg sm:p-5">
+              <div>
+                <span className="block font-mono text-[9px] uppercase tracking-widest text-[#f2dc85]">One point of accountability</span>
+                <span className="mt-1 block text-sm font-bold text-white sm:text-base">Field work · filings · sign-off</span>
+              </div>
+              <ArrowRight className="h-5 w-5 shrink-0 text-[#e6c75c]" aria-hidden="true" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* VERIFIED CLIENT REVIEWS */}
-      <section className="relative z-10 border-t border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-[#090e17]/50 py-20">
+      <section data-industrial-reveal className="relative z-10 border-t border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-[#090e17]/50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#966b08] dark:text-[#e6b93e]">
@@ -359,7 +251,7 @@ export default function Home() {
       </section>
 
       {/* LEAD CAPTURE WIZARD */}
-      <section id="nyc-lead-wizard" className="relative z-10 border-t border-slate-200 dark:border-slate-800/80 bg-slate-100/60 dark:bg-[#050810] py-20">
+      <section id="nyc-lead-wizard" data-industrial-reveal className="relative z-10 border-t border-slate-200 dark:border-slate-800/80 bg-slate-100/60 dark:bg-[#050810] py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#b88c22] dark:text-[#e6b93e]">

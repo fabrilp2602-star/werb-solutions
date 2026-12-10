@@ -172,7 +172,7 @@ export default function TermsPage() {
       <Header />
       <MobileActionBar />
 
-      <div className="mx-auto max-w-7xl px-4 pt-28 sm:pt-32 pb-20 sm:px-6 lg:px-8 space-y-10">
+      <div data-industrial-reveal className="mx-auto max-w-7xl px-4 pt-28 sm:pt-32 pb-20 sm:px-6 lg:px-8 space-y-10">
         {/* Header Banner */}
         <div className="border-b border-slate-200 dark:border-white/10 pb-8 text-center md:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#e6b93e]/30 bg-[#e6b93e]/10 px-3.5 py-1 text-xs font-mono font-bold uppercase text-[#b88c22] dark:text-[#e6b93e] mb-3">
@@ -194,7 +194,7 @@ export default function TermsPage() {
             return (
               <div
                 key={idx}
-                className="apple-glass-card group relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#090e17]/80 backdrop-blur-xl shadow-sm hover:border-[#b79f53]/50 transition-all duration-300"
+                className="apple-glass-card spotlight-surface group relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#090e17]/80 backdrop-blur-xl shadow-sm hover:border-[#b79f53]/50 transition-all duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">

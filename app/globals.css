@@ -30,6 +30,278 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Industrial grid and calm motion language adapted from Carrocerías Velasco. */
+.industrial-home {
+  isolation: isolate;
+  background-image:
+    linear-gradient(to bottom, rgba(226, 201, 125, 0.035) 1px, transparent 1px),
+    linear-gradient(to right, rgba(226, 201, 125, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+}
+
+.industrial-blueprint-stage {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 82% 12%, rgba(16, 37, 75, 0.46), transparent 72%),
+    linear-gradient(to right, rgba(167, 176, 186, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 176, 186, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.industrial-coverage-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 37, 75, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 37, 75, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+}
+
+.industrial-process-glow {
+  background:
+    radial-gradient(ellipse 45% 55% at 84% 20%, rgba(16, 37, 75, 0.42), transparent 72%),
+    linear-gradient(to right, rgba(167, 176, 186, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 176, 186, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.scroll-progress-track {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #10254b, #b79f53 50%, #f2dc85);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    @keyframes scroll-progress-fill {
+      to { transform: scaleX(1); }
+    }
+
+    .scroll-progress-track {
+      animation: scroll-progress-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.industrial-motion-ready [data-industrial-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible [data-industrial-stagger] > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible [data-industrial-stagger] > *:nth-child(2) { transition-delay: 80ms, 80ms, 0s, 0s; }
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible [data-industrial-stagger] > *:nth-child(3) { transition-delay: 160ms, 160ms, 0s, 0s; }
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible [data-industrial-stagger] > *:nth-child(4) { transition-delay: 240ms, 240ms, 0s, 0s; }
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible [data-industrial-stagger] > *:nth-child(5) { transition-delay: 320ms, 320ms, 0s, 0s; }
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible [data-industrial-stagger] > *:nth-child(6) { transition-delay: 400ms, 400ms, 0s, 0s; }
+
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible .industrial-process-line {
+  transform: scaleY(1);
+}
+
+.industrial-process-line {
+  transform: scaleY(0.08);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes industrial-showcase-enter {
+    from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.99); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  .industrial-showcase-panel {
+    animation: industrial-showcase-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .industrial-showcase-image {
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+    filter: saturate(0.84);
+  }
+
+  .industrial-showcase-panel:hover .industrial-showcase-image {
+    transform: scale(1.045);
+    filter: saturate(1.08);
+  }
+}
+
+.hero-background-image {
+  filter: brightness(1.18) saturate(1.08);
+}
+
+.hero-horizontal-veil {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 8, 16, 0.96) 0%,
+    rgba(5, 8, 16, 0.82) 25%,
+    rgba(5, 8, 16, 0.54) 46%,
+    rgba(5, 8, 16, 0.18) 68%,
+    rgba(5, 8, 16, 0) 86%
+  );
+}
+
+.hero-edge-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 16, 0.36) 0%,
+    rgba(5, 8, 16, 0.04) 36%,
+    rgba(5, 8, 16, 0.2) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-edge-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 8, 16, 0.58) 0%,
+      rgba(5, 8, 16, 0.34) 48%,
+      rgba(5, 8, 16, 0.62) 100%
+    );
+  }
+}
+
+.industrial-motion-ready [data-industrial-reveal]:not([data-static-hero]) {
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.industrial-motion-ready [data-industrial-reveal]:not([data-static-hero]):not(.is-industrial-visible) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.industrial-motion-ready [data-industrial-reveal]:not([data-static-hero]) .grid > * {
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.industrial-motion-ready [data-industrial-reveal]:not([data-static-hero]):not(.is-industrial-visible) .grid > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.99);
+}
+
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible .grid > *:nth-child(2) { transition-delay: 50ms, 50ms, 0s, 0s; }
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible .grid > *:nth-child(3) { transition-delay: 100ms, 100ms, 0s, 0s; }
+.industrial-motion-ready [data-industrial-reveal].is-industrial-visible .grid > *:nth-child(4) { transition-delay: 150ms, 150ms, 0s, 0s; }
+
+.industrial-motion-ready .apple-glass-card,
+.industrial-motion-ready .glass-card-hover {
+  border-color: rgba(16, 37, 75, 0.12);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.industrial-motion-ready .apple-glass-card:hover,
+.industrial-motion-ready .glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(226, 201, 125, 0.42);
+  box-shadow: 0 18px 36px -16px rgba(8, 21, 37, 0.28);
+}
+
+.spotlight-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-surface::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(226, 201, 125, 0.14), transparent 72%);
+  transition: opacity 220ms ease;
+}
+
+.spotlight-surface:hover::before,
+.spotlight-surface:focus-within::before {
+  opacity: 1;
+}
+
+.industrial-motion-ready .gold-gradient-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.industrial-motion-ready .gold-gradient-btn::after {
+  position: absolute;
+  inset: -40% auto -40% -45%;
+  z-index: 1;
+  pointer-events: none;
+  width: 28%;
+  content: "";
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-180%) skewX(-18deg);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.industrial-motion-ready .gold-gradient-btn:hover::after,
+.industrial-motion-ready .gold-gradient-btn:focus-visible::after {
+  transform: translateX(620%) skewX(-18deg);
+}
+
+/* IRROMPIBLE: nada dentro del hero puede animarse ni transicionar. */
+[data-static-hero],
+[data-static-hero] *,
+[data-static-hero] *::before,
+[data-static-hero] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+[data-static-hero] .gold-gradient-btn::after {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-industrial-reveal],
+  [data-industrial-reveal] .grid > *,
+  [data-industrial-stagger] > *,
+  .industrial-process-line,
+  .apple-glass-card,
+  .glass-card-hover,
+  .industrial-showcase-panel,
+  .industrial-showcase-image,
+  .spotlight-surface::before,
+  .gold-gradient-btn::after,
+  .scroll-progress-track {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .industrial-motion-ready [data-industrial-reveal],
+  .industrial-motion-ready [data-industrial-reveal] .grid > *,
+  .industrial-motion-ready [data-industrial-stagger] > * {
+    opacity: 1 !important;
+  }
+}
+
 .light .text-slate-600 { color: #365b50; }
 .light .text-slate-500 { color: #456b5f; }
 .light .text-slate-400 { color: #56786d; }

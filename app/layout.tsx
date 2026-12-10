@@ -3,6 +3,9 @@ import "./globals.css";
 import { SiteProvider } from "@/context/SiteContext";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
 import { AnalyticsTracking } from "@/components/analytics/AnalyticsTracking";
+import IndustrialMotion from "@/components/ui/IndustrialMotion";
+import FloatingContactWidgets from "@/components/navigation/FloatingContactWidgets";
+import { getLocalizedAlternates, SITE_ORIGIN } from "@/lib/seo";
 
 export const viewport: Viewport = {
   themeColor: "#050810",
@@ -11,7 +14,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://werb-solutions-two.vercel.app";
+const siteUrl = SITE_ORIGIN;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,13 +33,7 @@ export const metadata: Metadata = {
     "纽约持牌电气工程师"
   ],
   alternates: {
-    canonical: "https://werbsolutions.com",
-    languages: {
-      "en-US": "https://werbsolutions.com",
-      "es-US": "https://werbsolutions.com/?lang=es",
-      "zh-Hans-US": "https://werbsolutions.com/?lang=zh",
-      "ru-US": "https://werbsolutions.com/?lang=ru",
-    },
+    ...getLocalizedAlternates("/"),
   },
   openGraph: {
     type: "website",
@@ -46,10 +43,10 @@ export const metadata: Metadata = {
     description: "Class-A NYC DOB Licensed Master Electrician. Emergency dispatch <45m in Manhattan & Brooklyn, 200A panel upgrades, $2M COI.",
     images: [
       {
-        url: "/media/logo_wapp.png",
-        width: 1098,
-        height: 341,
-        type: "image/png",
+        url: "/media/optimized/werb-og.jpg",
+        width: 1024,
+        height: 572,
+        type: "image/jpeg",
         alt: "WERB Solutions",
       },
     ],
@@ -58,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WERB Solutions | NYC Licensed Master Electrician 24/7",
     description: "NYC DOB Licensed Master Electrician. Emergency dispatch <45m, 200A panel upgrades, $2M COI insurance.",
-    images: ["/media/logo_wapp.png"],
+    images: ["/media/optimized/werb-og.jpg"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -77,8 +74,8 @@ const jsonLd = {
       "legalName": "WERB Solutions LLC",
       "alternateName": ["WERB Electrical NYC", "WERB Solutions"],
       "url": "https://werbsolutions.com",
-      "logo": "https://werb-solutions-two.vercel.app/media/logo_wapp.png",
-      "image": "https://werb-solutions-two.vercel.app/media/logo_wapp.png",
+      "logo": `${SITE_ORIGIN}/media/logo_wapp.png`,
+      "image": `${SITE_ORIGIN}/media/optimized/werb-og.jpg`,
       "telephone": "+19295847647",
       "email": "info@werbsolutions.com",
       "priceRange": "$$",
@@ -152,17 +149,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="light">
       <head>
-        <meta property="og:title" content="WERB Solutions | NYC Licensed Master Electrician 24/7" />
-        <meta property="og:description" content="Class-A NYC DOB Licensed Master Electrician. Emergency dispatch &lt;45m in Manhattan &amp; Brooklyn, 200A panel upgrades, $2M COI." />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://werb-solutions-two.vercel.app/media/logo_wapp.png" />
-        <meta property="og:image:secure_url" content="https://werb-solutions-two.vercel.app/media/logo_wapp.png" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1098" />
-        <meta property="og:image:height" content="341" />
-        <meta property="og:image:alt" content="WERB Solutions" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://werb-solutions-two.vercel.app/media/logo_wapp.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -170,7 +156,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#eef7f3] dark:bg-[#050810] text-[#090e17] dark:text-[#f8fafc] antialiased selection:bg-[#e6b93e]/30 selection:text-[#e6b93e]">
         <SiteProvider>
+          <IndustrialMotion />
+          <div className="scroll-progress-track" aria-hidden="true" />
           {children}
+          <FloatingContactWidgets />
           {/* Universal Cookie & Consent Notice (USA Legal Standard) */}
           <AnalyticsConsent />
           {/* Deferred Zero-Blocking Analytics Tracking (GA4, GTM, Meta Pixel) */}

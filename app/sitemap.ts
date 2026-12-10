@@ -1,7 +1,8 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { getLocalizedAlternates, SITE_ORIGIN } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://werbsolutions.com";
+  const baseUrl = SITE_ORIGIN;
   const lastModified = new Date();
 
   return [
@@ -10,40 +11,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "daily",
       priority: 1.0,
-      alternates: {
-        languages: {
-          en: `${baseUrl}`,
-          es: `${baseUrl}/?lang=es`,
-          zh: `${baseUrl}/?lang=zh`,
-          ru: `${baseUrl}/?lang=ru`,
-        },
-      },
+      alternates: { languages: getLocalizedAlternates("/").languages },
     },
     {
       url: `${baseUrl}/services`,
       lastModified,
       changeFrequency: "daily",
       priority: 0.9,
-      alternates: {
-        languages: {
-          en: `${baseUrl}/services`,
-          es: `${baseUrl}/services?lang=es`,
-          zh: `${baseUrl}/services?lang=zh`,
-          ru: `${baseUrl}/services?lang=ru`,
-        },
-      },
+      alternates: { languages: getLocalizedAlternates("/services").languages },
     },
     {
       url: `${baseUrl}/privacy`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.3,
+      alternates: { languages: getLocalizedAlternates("/privacy").languages },
     },
     {
       url: `${baseUrl}/terms`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.3,
+      alternates: { languages: getLocalizedAlternates("/terms").languages },
     },
   ];
 }

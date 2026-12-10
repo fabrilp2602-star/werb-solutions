@@ -72,7 +72,7 @@ export function AdminLoginForm({
         <div className="text-center mb-8">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-black/50 border border-white/15 p-2 mb-4 shadow-lg shadow-[#b79f53]/20">
             <Image
-              src="/media/brand_logo_symbol_transparent.png"
+              src="/media/optimized/brand_logo_symbol.webp"
               alt="WERB Solutions"
               width={48}
               height={48}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SizedImage";
 import { MapPin, Building, ShieldCheck, Clock, ArrowRight, Zap, CheckCircle2 } from "lucide-react";
 
 interface Neighborhood {
@@ -30,7 +30,7 @@ const BOROUGHS: BoroughData[] = [
     headline: "Class-A Penthouses, Co-ops & Financial District Switchgear",
     description:
       "Rapid coordination for board alteration agreements, high-amperage 480V 3-phase risers, and architectural Lutron lighting across luxury residential towers and landmark addresses.",
-    image: "/media/hero_loft_blueprints_desktop.webp",
+    image: "/media/optimized/hero_loft_blueprints.webp",
     stats: [
       { label: "Dispatch Response", value: "< 45 Mins" },
       { label: "Alteration Clearances", value: "100% Board Approved" },
@@ -70,7 +70,7 @@ const BOROUGHS: BoroughData[] = [
     headline: "Architectural Knob & Tube Elimination & Waterfront Lofts",
     description:
       "Master electrical restoration for historic brownstones and conversion lofts. Complete elimination of dangerous 1920s knob-and-tube and ungrounded wiring without compromising plaster cornices or woodwork.",
-    image: "/media/service_solar_brooklyn_rooftop_mobile.webp",
+    image: "/media/optimized/service_solar_portrait.webp",
     stats: [
       { label: "Dispatch Response", value: "< 50 Mins" },
       { label: "LPC Compliance", value: "100% Non-Destructive" },
@@ -110,7 +110,7 @@ const BOROUGHS: BoroughData[] = [
     headline: "Long Island City Towers, Industrial Hubs & Astoria Residences",
     description:
       "Large-capacity infrastructure for Queens waterfront developments, rapid submetering installations, and industrial switchgear diagnostics.",
-    image: "/media/service_panel_verification_desktop.webp",
+    image: "/media/optimized/service_panel_portrait.webp",
     stats: [
       { label: "Dispatch Response", value: "< 50 Mins" },
       { label: "Permits Filed", value: "DOB NOW Express" },

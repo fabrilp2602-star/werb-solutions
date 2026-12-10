@@ -46,7 +46,7 @@ export function AdminSidebar({
         <div className="flex items-center gap-3 w-full">
           <div className="relative h-9 w-9 rounded-xl overflow-hidden bg-black/40 border border-white/10 flex items-center justify-center shrink-0 p-1 shadow-sm">
             <Image
-              src="/media/brand_logo_symbol_transparent.png"
+              src="/media/optimized/brand_logo_symbol.webp"
               alt="WERB Solutions"
               width={32}
               height={32}
